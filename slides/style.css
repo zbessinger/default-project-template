@@ -1,0 +1,13 @@
+/* Project-wide slide styling. Slidev picks this up automatically. */
+
+:root {
+  --slidev-theme-primary: #2b7489;
+}
+
+.slidev-layout h1 {
+  font-weight: 700;
+}
+
+.slidev-layout code {
+  font-size: 0.9em;
+}
