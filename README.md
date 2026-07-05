@@ -38,11 +38,11 @@ Manual setup works too — the same checklist is written for humans.
 ## Development
 
 ```bash
-make install       # uv sync --all-extras
-make check         # pre-commit: ruff, ty, mdformat, actionlint, shellcheck, ...
-make test          # pytest with coverage
-make docs-serve    # mkdocs live preview
-make slides-dev    # slidev live presenter at localhost:3030
+just install       # uv sync --all-extras
+just check         # pre-commit: ruff, ty, mdformat, actionlint, shellcheck, ...
+just test          # pytest with coverage
+just docs-serve    # mkdocs live preview
+just slides-dev    # slidev live presenter at localhost:3030
 ```
 
 ## Credits

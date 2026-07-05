@@ -30,14 +30,18 @@ If you are an agent asked to "create a new project from this template", follow t
 - **Secrets**: copy `.env.example` to `.env` (gitignored). Never hardcode API keys.
 
 ```bash
-make install   # uv sync --all-extras
-make check     # pre-commit run --all-files (ruff, ty, mdformat, actionlint, ...)
-make test      # pytest --cov=src tests/
+just install   # uv sync --all-extras
+just check     # pre-commit run --all-files (ruff, ty, mdformat, actionlint, ...)
+just test      # pytest --cov=src tests/
 ```
+
+Recipes live in the root `justfile` ([just](https://just.systems)); `just --list` shows all,
+including docs (`docs-serve`, `docs-build`) and slides (`slides-dev`, `slides-export`,
+`slides-build`).
 
 ## Initializing a new project
 
-Do these steps in order, then verify with `make install && make check && make test`.
+Do these steps in order, then verify with `just install && just check && just test`.
 
 1. **Rename the package.** Replace `mypackage` with the new package name (snake_case) in:
     - `pyproject.toml`: `name`, `tool.ruff.lint.isort.known-first-party`
@@ -50,7 +54,7 @@ Do these steps in order, then verify with `make install && make check && make te
 1. **Adjust dependencies.** The template ships an ML research stack (torch, lightning, timm,
     torchvision, torchmetrics, wandb, hydra-core, omegaconf, numpy, rich). Remove what the PRD
     doesn't need with `uv remove`, add what it does with `uv add`. Then `uv lock`.
-1. **Baseline check.** `uv sync --all-extras && uv run pre-commit install && make check && make test`.
+1. **Baseline check.** `uv sync --all-extras && uv run pre-commit install && just check && just test`.
 1. **Rewrite the docs.** Replace README content with the real project's; replace this file's
     template sections with project-specific agent guidance (keep the Stack/conventions section).
 
@@ -91,8 +95,8 @@ the repo's figures and code → iterate with `npm run dev` running.
 
 ## Paper
 
-`paper/` is an ICML-style LaTeX skeleton. Requires TeX Live; `cd paper && make build`
-produces `main.pdf` via latexmk. See `paper/Makefile` for install/check/watch targets.
+`paper/` is an ICML-style LaTeX skeleton. Requires TeX Live; `cd paper && just build`
+produces `main.pdf` via latexmk. See `paper/justfile` for install/check/watch recipes.
 
 ## CI
 

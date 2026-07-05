@@ -1,0 +1,22 @@
+main := "main"
+
+# List available recipes
+default:
+    @just --list
+
+install:
+    tlmgr update --self
+    tlmgr install latexmk collection-fontsrecommended booktabs natbib microtype hyperref environ trimspaces xcolor graphicx amsmath amsfonts amssymb mathtools amsthm cleveref subfigure todonotes units
+
+check:
+    tex-fmt --check *.tex
+
+build:
+    latexmk -pdf -interaction=nonstopmode -halt-on-error {{main}}.tex
+
+watch:
+    latexmk -pdf -pvc -interaction=nonstopmode {{main}}.tex
+
+clean:
+    latexmk -C
+    rm -f *.bbl *.run.xml *.synctex.gz
