@@ -98,8 +98,10 @@ produces `main.pdf` via latexmk. See `paper/Makefile` for install/check/watch ta
 
 GitHub Actions runs tests + coverage and pre-commit on push/PR to `main` (`ci.yaml`).
 `release.yml` publishes to PyPI on `v*` tags via trusted publishing — inert until a trusted
-publisher is configured for the repo on pypi.org. Docs and slides deploys are path-filtered
-and do nothing until those directories change.
+publisher is configured for the repo on pypi.org. Docs and slides Pages deploys are
+`workflow_dispatch`-only: enable GitHub Pages (source: GitHub Actions) and trigger them
+manually, or add push triggers (path-filtered to `docs/**` / `slides/**`) in projects that
+want auto-deploy.
 
 ## Credits
 

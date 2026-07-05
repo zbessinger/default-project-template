@@ -1,11 +1,9 @@
 name: Deploy docs to GitHub Pages
 
+# Opt-in: run manually from the Actions tab after enabling GitHub Pages
+# (Settings → Pages → Source: GitHub Actions). To auto-deploy in a real
+# project, add a push trigger filtered to docs/** and mkdocs.yml.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - mkdocs.yml
   workflow_dispatch:
 
 permissions:
