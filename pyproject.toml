@@ -37,7 +37,7 @@ dev = [
   "pytest>=8.4.2",
   "pytest-cov>=7",
   "ruff>=0.14.1",
-  "ty>=0.0.1a23",
+  "ty>=0.0.58",
 ]
 docs = [
   "mkdocs-material>=9.5",
