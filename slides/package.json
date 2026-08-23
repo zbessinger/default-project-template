@@ -9,7 +9,7 @@
     "export": "slidev export slides.md --output slides.pdf"
   },
   "devDependencies": {
-    "@slidev/cli": "^52.15.2",
+    "@slidev/cli": "^52.19.1",
     "@slidev/theme-default": "^0.25.0",
     "playwright-chromium": "^1.60.0"
   }
